@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Administração</h1>
+<h1>Painel de Administração</h1>
 {% include "admin/_nav.html" %}
 {% if aviso %}<p class="aviso" role="status">{{ aviso }}</p>{% endif %}
 <div class="cards">
@@ -16,7 +16,7 @@
 · Último teste de restauração: {% if ultimo_teste %}{{ ultimo_teste.at|dt }} — {{ ultimo_teste.details }}{% else %}<strong class="erro">nunca executado</strong>{% endif %}
 · Versão {{ versao }}</p>
 
-<h2>Fila de revisão (quarentena)</h2>
+<h2>Fila de revisão operacional (quarentena)</h2>
 {% if fila %}
 <div class="tabela"><table>
 <thead><tr><th>Recebido</th><th>Assunto</th><th>Motivo</th><th>Publicar para</th><th></th></tr></thead>

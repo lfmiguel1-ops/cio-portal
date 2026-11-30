@@ -10,25 +10,33 @@
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 {% if user %}
 <header class="topo">
-  <div class="marca"><a href="/">Central de Inteligência</a></div>
-  <nav aria-label="Principal">
-    <a href="/">Início</a>
-    <a href="/hoje">Hoje</a>
-    <a href="/areas">Áreas</a>
-    <a href="/busca">Busca</a>
-    <a href="/historico">Histórico</a>
-    <a href="/pastas">Pastas</a>
-    {% if pode_enviar %}<a href="/enviar">Enviar arquivo</a>{% endif %}
-    {% if user.is_admin %}<a href="/admin">Administração</a>{% endif %}
-  </nav>
+  <div class="marca"><a href="/"><span>Central de Inteligência<small>Europcar Brasil</small></span></a></div>
+  <form class="busca-topo" action="/busca" method="get" role="search">
+    <label class="sr-only" for="busca-global">Pesquisar comunicados</label>
+    <input id="busca-global" type="search" name="q" placeholder="Buscar relatórios, comunicados e diretrizes">
+    <button type="submit">Buscar</button>
+  </form>
   <form method="post" action="/logout" class="sair">
     <input type="hidden" name="csrf_token" value="{{ csrf }}">
     <span class="quem" data-inicial="{{ (user.name or user.email)[:1] }}"><span>{{ user.email }}</span></span>
     <button type="submit">Sair</button>
   </form>
 </header>
+<aside class="lateral" aria-label="Navegação da central">
+  <p class="lateral-titulo">Central de Inteligência</p>
+  <nav aria-label="Principal">
+    <a href="/" {% if request.url.path == '/' %}aria-current="page"{% endif %}>Início</a>
+    <a href="/hoje" {% if request.url.path == '/hoje' %}aria-current="page"{% endif %}>Hoje</a>
+    <a href="/areas" {% if request.url.path.startswith('/areas') %}aria-current="page"{% endif %}>Áreas</a>
+    <a href="/busca" {% if request.url.path == '/busca' %}aria-current="page"{% endif %}>Busca</a>
+    <a href="/historico" {% if request.url.path == '/historico' %}aria-current="page"{% endif %}>Histórico</a>
+    <a href="/pastas" {% if request.url.path.startswith('/pastas') %}aria-current="page"{% endif %}>Pastas</a>
+    {% if pode_enviar %}<a href="/enviar" {% if request.url.path == '/enviar' %}aria-current="page"{% endif %}>Enviar arquivo</a>{% endif %}
+    {% if user.is_admin %}<a href="/admin" {% if request.url.path.startswith('/admin') %}aria-current="page"{% endif %}>Administração</a>{% endif %}
+  </nav>
+</aside>
 {% endif %}
-<main id="conteudo">
+<main id="conteudo"{% if user %} class="conteudo-central"{% endif %}>
 {% if user and sync %}
   {% if user.is_admin and sync.falhando %}<p class="alerta-sync" role="alert">Atenção: as últimas sincronizações com o Zoho falharam. Veja os erros em <a href="/admin">Administração</a>.</p>{% endif %}
   <p class="sync">{% if sync.ultima_ok %}Atualizado em {{ sync.ultima_ok|dt }}{% else %}Aguardando a primeira sincronização{% endif %}</p>

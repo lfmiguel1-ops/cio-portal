@@ -3,6 +3,7 @@
 {% block content %}
 <p><a href="/busca" class="voltar">← Voltar à busca</a></p>
 <h1 class="assunto">{{ r.subject }}</h1>
+<h2>Ficha técnica</h2>
 <dl class="ficha">
   <div><dt>Recebido</dt><dd>{{ r.received_at|dt }}</dd></div>
   <div><dt>{{ 'Enviado por' if r.source == 'manual' else 'Remetente' }}</dt><dd>{{ r.sender }}</dd></div>

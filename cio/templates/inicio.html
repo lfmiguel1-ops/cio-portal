@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Início</h1>
+<h1>Visão Geral Operacional</h1>
+<p class="vazio">Acompanhe relatórios, comunicados e informações disponíveis para o seu perfil.</p>
+<h2>Resumo e áreas</h2>
 <div class="cards">
   <a class="card" href="/hoje"><strong>{{ hoje }}</strong><span>relatórios hoje</span></a>
   {% for a in areas %}<a class="card" href="/areas/{{ a.slug }}"><strong>{{ a.total }}</strong><span>{{ a.name }}</span></a>{% endfor %}

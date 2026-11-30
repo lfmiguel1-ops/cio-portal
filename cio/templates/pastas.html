@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Pastas</h1>
+<h1>Pastas e pesquisas prontas</h1>
 <p class="vazio">Pesquisas prontas criadas pela administração. Cada pasta mostra só o que o seu perfil pode ver.</p>
 <div class="cards">
 {% for f in pastas %}<a class="card" href="/pastas/{{ f.id }}"><strong>{{ f.total }}</strong><span>{{ f.name }}</span></a>

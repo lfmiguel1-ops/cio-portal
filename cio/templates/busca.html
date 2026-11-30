@@ -2,6 +2,8 @@
 {% block content %}
 <h1>{{ titulo }}</h1>
 {% if not so_lista %}
+<p class="vazio">Refine os resultados por área, prioridade e período.</p>
+<h2>Filtros</h2>
 <form method="get" class="filtros" role="search">
   {% if titulo == 'Busca' %}
   <label class="largo">Pesquisar <input type="search" name="q" value="{{ p.q }}" placeholder='palavras ou "frase exata"' autofocus></label>
